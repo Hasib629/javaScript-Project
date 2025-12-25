@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+   *{
+    margin: 0;
+    padding: 0;
+   }
+   body{
+    background-color: #f1f1f1;
+
+   }
+   .calculatorBody{
+      position: absolute;
+      top: 10%;
+      left: 33%;
+      border: 2px solid black;
+      
+   }
+  td{
+    border: 1px solid black;
+    text-align: center;
+}
+input[type="button"]{
+    width: 90px;
+    height: 80px;
+    color:#fff;
+    background-color: black;
+    font-size: 2rem;
+    transition: 0.2s ease-in-out;
+    outline: none !important;
+    border: none !important;
+}
+
+
+input[type="button"]:hover{
+    background-color: #19d;
+    outline: none;
+}
+
+input[type="text"]{
+    width: 340px;
+    height: 80px;
+    outline: none !important;
+    border: none !important;
+}
+#mainOutput{
+    font-size: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+ 
+
+
+    </style>
+
+
+
+</head>
+
+<body>
+
+    <div class="calculatorBody">
+        <table>
+            <tr>
+                <td colspan="4"><input type="text" id="mainOutput"></td>
+            </tr>
+            <tr>
+                <td><input type="button" value="C" onclick="DeleteMe()"></td>
+                <td><input type="button" value="(" onclick='calculator("(")'></td>
+                <td><input type="button" value=")" onclick="calculator(')')"></td>
+                <td><input type="button" value=""></td>
+            </tr>
+            <tr>
+                <td><input type="button" value="7" onclick="calculator('7')"></td>
+                <td><input type="button" value="8" onclick="calculator('8')"></td>
+                <td><input type="button" value="9" onclick="calculator('9')"></td>
+                <td><input type="button" value="+" onclick="calculator('+')"></td>
+            </tr>
+            <tr>
+                <td><input type="button" value="4" onclick="calculator('4')"></td>
+                <td><input type="button" value="5" onclick="calculator('5')"></td>
+                <td><input type="button" value="6" onclick="calculator('6')"></td>
+                <td><input type="button" value="-" onclick="calculator('-')"></td>
+            </tr>
+            <tr>
+                <td><input type="button" value="1" onclick="calculator('1')"></td>
+                <td><input type="button" value="2" onclick="calculator('2')"></td>
+                <td><input type="button" value="3" onclick="calculator('3')"></td>
+                <td><input type="button" value="*" onclick="calculator('*')"></td>
+            </tr>
+            <tr>
+                <td><input type="button" value="0" onclick="calculator('0')"></td>
+                <td><input type="button" value="." onclick="calculator('.')"></td>
+                <td><input type="button" value="/" onclick="calculator('/')"></td>
+                <td><input type="button" value="=" onclick="Answer()"></td>
+            </tr>
+
+
+        </table>
+
+
+    </div>
+
+
+
+<script>
+
+function DeleteMe(){
+    document.getElementById("mainOutput").value = "";
+}
+
+function calculator(calculatorValue){
+       document.getElementById("mainOutput").value += calculatorValue ; 
+}
+
+function Answer(){
+   var b = document.getElementById("mainOutput").value
+    var a = eval(b)
+    document.getElementById("mainOutput").value = a ;
+}
+
+
+
+</script>
+
+
+
+
+
+</body>
+
+</html>

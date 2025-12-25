@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <div class="main">
+        <span class="H"></span>
+        <span class="M"></span> <br>
+        <span class="Date"></span>
+    </div>
+
+
+    <script>
+
+        function mainFun() {
+            var mayDate = new Date();
+            var hr, min = (mayDate.getMinutes() < 10) ? "0" + mayDate.getMinutes() : mayDate.getMinutes(),
+                sec = (mayDate.getSeconds() < 10) ? "0" + mayDate.getSeconds() : mayDate.getSeconds(),
+                man = (mayDate.getHours() >= 12) ? "PM" : "AM"
+
+            if (mayDate.getHours() == 0) {
+                hr = 12
+            } else if (mayDate.getHours() > 12) {
+                hr = mayDate.getHours() - 12
+            } else {
+                hr = mayDate.getHours();
+            }
+
+            var mainTime = hr + ":" + min + ":" + sec + ":";
+            document.querySelector(".H").innerHTML = mainTime;
+            document.querySelector(".M").innerHTML = man;
+
+            var dateName = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+            var monthName = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+                "October", "November", "December"]
+
+
+            var mainDate2 = mayDate.getDate()
+
+            var mainDay = dateName[mayDate.getDay()] + "," + monthName[mayDate.getMonth()] + mainDate2;
+
+            document.querySelector(".Date").innerHTML = mainDay;
+
+
+        }
+
+        mainFun()
+
+        setInterval(function () {
+            mainFun()
+
+        })
+
+    </script>
+
+
+
+
+
+
+
+</body>
+
+</html>

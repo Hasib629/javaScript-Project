@@ -1,0 +1,14 @@
+        <div class="option">
+                    <!-- Hyper Text Markup Language
+                    <i class="fa-solid fa-circle-check" style="color: #0dc933;"></i> -->
+                </div>
+
+                <div class="option">
+                    <!-- Hyper Text Multiple Language
+                    <i class="fa-solid fa-circle-xmark" style="color: red;"></i> -->
+                </div>
+
+                <div class="option">
+                    <!-- Hyper Tool Multi Language
+                    <i class="fa-solid fa-circle-xmark" style="color: red;"></i> -->
+                </div>

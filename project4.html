@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://kit.fontawesome.com/beb6af6d6b.js" crossorigin="anonymous"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f1f1f1;
+            height: 100vh;
+        }
+
+        .Container {
+            border: 3px dashed #d1d6d6;
+            width: 700px;
+            height: 500px;
+            background-color: #fff;
+            box-shadow: rgba(0, 0, 0, 0.1) 0px 10px 50px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .Container.active {
+            border: 3px solid rgb(49, 168, 12);
+        }
+
+        .icon {
+            font-size: 100px;
+            color: rgba(13, 204, 45, 0.651);
+        }
+
+        .Container h3 {
+            font-size: 30px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .Container span {
+            font-size: 25px;
+            font-weight: 500;
+            color: #333;
+            margin: 10px 0 15px 0;
+        }
+
+        .Container button {
+            padding: 15px 25px;
+            font-size: 20px;
+            font-family: 500;
+            border: none;
+            outline: none;
+            background-color: #fff;
+            color: rgba(13, 204, 45, 0.651);
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="Container">
+        <div class="icon">
+            <i class="fa-solid fa-images"></i>
+        </div>
+        <h3>Drag & Drop</h3>
+        <span>or</span>
+        <button>Browse File</button>
+        <input type="file" hidden>
+
+
+    </div>
+</body>
+
+<script>
+    const Dragarea = document.querySelector(".Container"),
+        textArea = Dragarea.querySelector("h3"),
+        button = Dragarea.querySelector("button"),
+        input = Dragarea.querySelector("input")
+
+    let Myself;
+
+    button.onclick = () => {
+        input.click();
+    }
+    input.addEventListener("change", function () {
+        Myself = this.files[0];
+        Dragarea.classList.add("active");
+
+        showMe()
+    })
+
+    Dragarea.addEventListener("dragover", (event) => {
+        event.preventDefault()
+        Dragarea.classList.add("active")
+
+        textArea.textContent = "Relese to upload photo"
+    })
+    Dragarea.addEventListener("dragleave", () => {
+        Dragarea.classList.remove("active");
+
+        textArea.textContent = "Drag & Drop"
+    })
+    Dragarea.addEventListener("drop", (event) => {
+        event.preventDefault();
+        Myself = event.dataTransfer.files[0];
+
+        showMe()
+    })
+
+    function showMe() {
+        let filetype = Myself.type;
+        let validEx = ["image/jpeg", "image/jpg", "image/png"]
+
+        if (validEx.includes(filetype)) {
+            let fileReader = new FileReader();
+
+            fileReader.onload = () => {
+                let imageUrl = fileReader.result;
+                let img = ` <img src="${imageUrl}" alt="">`
+
+                Dragarea.innerHTML = img;
+            }
+            fileReader.readAsDataURL(Myself);
+        }
+        else {
+            alert("The file is not valid")
+            Dragarea.classList.remove("active");
+            textArea.textContent = "Drag & Drop"
+
+        }
+
+
+    }
+
+</script>
+
+
+</html>
